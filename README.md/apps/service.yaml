@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    metallb.universe.tf/ip-allocated-from-pool: default-pool
+  creationTimestamp: "2026-05-10T06:38:34Z"
+  finalizers:
+  - service.kubernetes.io/load-balancer-cleanup
+  name: ha-nginx
+  namespace: default
+  resourceVersion: "2073837"
+  uid: b7b1a250-03f2-41b8-9a0a-5714e1364929
+spec:
+  allocateLoadBalancerNodePorts: true
+  clusterIP: 10.43.151.70
+  clusterIPs:
+  - 10.43.151.70
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 31307
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: ha-nginx
+  sessionAffinity: None
+  type: LoadBalancer
+status:
+  loadBalancer:
+    ingress:
+    - ip: 192.168.2.201
+      ipMode: VIP

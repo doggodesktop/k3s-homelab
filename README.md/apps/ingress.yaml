@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"nginx-ingress","namespace":"default"},"spec":{"rules":[{"host":"nginx.local","http":{"paths":[{"backend":{"service":{"name":"ha-nginx","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
+  creationTimestamp: "2026-05-12T06:14:56Z"
+  generation: 1
+  name: nginx-ingress
+  namespace: default
+  resourceVersion: "2073845"
+  uid: e9cbd74e-313c-4464-91a9-db91fb0afa51
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: nginx.local
+    http:
+      paths:
+      - backend:
+          service:
+            name: ha-nginx
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+status:
+  loadBalancer:
+    ingress:
+    - ip: 192.168.2.200
